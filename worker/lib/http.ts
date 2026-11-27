@@ -3,7 +3,13 @@ import type { AppEnv, SessionUser } from '../types'
 
 export type ErrorStatus = 400 | 401 | 403 | 404 | 409 | 422 | 429 | 500 | 502 | 503 | 504
 
-export function jsonError(c: Context<AppEnv>, status: ErrorStatus, code: string, message: string, extra?: Record<string, unknown>) {
+export function jsonError(
+  c: Context<AppEnv>,
+  status: ErrorStatus,
+  code: string,
+  message: string,
+  extra?: Record<string, unknown>,
+) {
   return c.json({ error: { code, message, ...(extra ?? {}) } }, status)
 }
 
@@ -17,6 +23,7 @@ export async function readBody(c: Context<AppEnv>): Promise<Record<string, unkno
   }
 }
 
+/** Route handlers run behind requireAuth, so the user is always present here. */
 export function currentUser(c: Context<AppEnv>): SessionUser {
   const user = c.get('user')
   if (!user) throw new Error('unauthenticated')

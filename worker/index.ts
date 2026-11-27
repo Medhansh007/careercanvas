@@ -16,6 +16,7 @@ import dashboardRoutes from './routes/dashboard'
 
 const app = new Hono<AppEnv>()
 
+// Bootstrap the schema, block cross-site mutations and resolve the session.
 app.use('/api/*', async (c, next) => {
   await ensureSchema(c.env.DB)
   if (!sameOrigin(c)) {
@@ -45,6 +46,7 @@ app.route('/api', dashboardRoutes)
 
 app.all('/api/*', (c) => jsonError(c, 404, 'not_found', 'That API endpoint does not exist.'))
 
+// Static assets with SPA fallback (also handled by the hosting layer).
 app.get('*', async (c) => {
   const response = await c.env.ASSETS.fetch(c.req.raw)
   if (response.status === 404) {
