@@ -1,0 +1,4 @@
+{
+  "rewrites": [{"source": "/api/(.*)", "destination": "https://careercanvas-df8ide-preview.freebuff.site/api/$1"}],
+  "handle": "filesystem"
+}
