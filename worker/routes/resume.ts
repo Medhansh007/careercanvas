@@ -90,7 +90,7 @@ ${resumeText}
 
 Analyse this resume honestly for the target role and return JSON with exactly these keys:
 {
-  "score": integer 0-100 (overall quality for this role，),
+  "score": integer 0-100 (overall quality for this role),
   "summary": string (2-3 sentences, direct and specific),
   "strengths": [3-6 short strings],
   "weaknesses": [3-6 short strings],
