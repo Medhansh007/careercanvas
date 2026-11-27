@@ -1,0 +1,11 @@
+# Copy to `.dev.vars` (never commit) for local development.
+# In production these live in Sites -> Secrets, never in the repo.
+
+# Required for AI features. Create a key at https://openrouter.ai/keys
+OPENROUTER_API_KEY=
+
+# Any OpenRouter model id. Free models end with ":free".
+OPENROUTER_MODEL=deepseek/deepseek-chat-v3-0324:free
+
+# Optional: public site origin used in metadata.
+APP_ORIGIN=http://127.0.0.1:8787
