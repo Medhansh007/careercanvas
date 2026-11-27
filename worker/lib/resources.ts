@@ -1,0 +1,2 @@
+/* resources lib placeholder */
+export {}
