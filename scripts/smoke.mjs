@@ -218,6 +218,15 @@ const wrongLogin = await primary.request('/api/auth/login', {
 })
 check('wrong password is rejected', wrongLogin.status === 401, wrongLogin.json)
 
+const login = await primary.request('/api/auth/login', { method: 'POST', body: { email, password } })
+check('login succeeds and restores the profile', login.status === 200 && login.json?.profile?.targetRole === 'Data Analyst', login.json)
+
+const badReset = await primary.request('/api/auth/reset', {
+  method: 'POST',
+  body: { email, recoveryCode: 'AAAA-BBBB-CCCC-DDDD', password: 'AnotherPass123' },
+})
+check('invalid recovery code is rejected', badReset.status === 401, badReset.json)
+
 const reset = await primary.request('/api/auth/reset', {
   method: 'POST',
   body: { email, recoveryCode: signup.json.recoveryCode, password: 'AnotherPass123' },
