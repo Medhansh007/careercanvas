@@ -127,9 +127,10 @@ npm run smoke        # end-to-end API journey
 npm run typecheck    # client + worker TypeScript
 ```
 
-`scripts/smoke.mjs` covers: health, validation, signup, session cookies, profile, dashboard, roadmap,
-per-user data isolation, CSRF rejection, input validation, password reset,
-login/logout and the AI error contract when no key is configured.
+`scripts/smoke.mjs` covers: health, validation, signup, session cookies, duplicate email, profile
+save, CSRF rejection, dashboard aggregation, empty roadmap, task guard, AI error contract,
+two-account isolation, logout, wrong password, login, password reset with recovery code, SPA
+routing and JSON 404s.
 
 ---
 
